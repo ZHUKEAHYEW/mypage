@@ -1,6 +1,14 @@
 # ZHUKEAHYEW Home Page
 
-个人主页项目，基于 Vite 管理静态页面构建流程。
+个人主页项目，基于 Vite 管理静态多页面构建流程。
+
+## 页面结构
+
+- `index.html`：主页海报
+- `readme.html`：个人基本信息
+- `project.html`：项目概况
+- `future.html`：未来规划
+- `styles.css`：四个页面共用的视觉样式
 
 ## 本地开发
 

@@ -3,824 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZHUKEAHYEW | 个人空间</title>
-  <meta name="description" content="ZHUKEAHYEW 个人空间">
-  <style>
-    :root {
-      --ink: #111611;
-      --ink-soft: #3b3d36;
-      --paper: #f5efe6;
-      --paper-bright: #fffaf2;
-      --line: rgba(17, 22, 17, 0.13);
-      --wine: #7d1e28;
-      --wine-deep: #4f151c;
-      --gold: #b9783c;
-      --teal: #264f4b;
-      --teal-soft: #dfece6;
-      --white: #ffffff;
-      --shadow: 0 24px 80px rgba(27, 23, 19, 0.14);
-      --max: 1180px;
-      --goal-stage-gap: 38px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        linear-gradient(180deg, rgba(248, 243, 235, 0.76) 0%, rgba(255, 255, 255, 0.92) 42%, rgba(237, 244, 241, 0.92) 100%);
-      font-family: Inter, "SF Pro Display", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .site-header {
-      position: fixed;
-      z-index: 20;
-      top: 0;
-      left: 0;
-      right: 0;
-      border-bottom: 1px solid rgba(255, 250, 242, 0.16);
-      background: rgba(17, 22, 17, 0.5);
-      backdrop-filter: blur(20px) saturate(1.1);
-      color: var(--paper-bright);
-    }
-
-    .nav {
-      width: min(var(--max), calc(100% - 40px));
-      min-height: 72px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border: 1px solid rgba(255, 250, 242, 0.45);
-      display: grid;
-      place-items: center;
-      background: rgba(125, 30, 40, 0.65);
-      color: var(--paper-bright);
-      font-size: 13px;
-      line-height: 1;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: rgba(255, 250, 242, 0.82);
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      min-height: 40px;
-      padding: 9px 14px;
-      border: 1px solid transparent;
-      transition: 180ms ease;
-    }
-
-    .nav-links a:hover {
-      border-color: rgba(255, 250, 242, 0.24);
-      background: rgba(255, 250, 242, 0.08);
-      color: var(--paper-bright);
-    }
-
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      color: var(--paper-bright);
-      background-image:
-        linear-gradient(90deg, rgba(15, 17, 15, 0.92) 0%, rgba(15, 17, 15, 0.76) 31%, rgba(15, 17, 15, 0.2) 62%, rgba(15, 17, 15, 0.08) 100%),
-        url("assets/hero-chronicle.png");
-      background-size: cover;
-      background-position: center;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 36%),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.26), transparent 46%);
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 28%;
-      background: linear-gradient(180deg, transparent 0%, rgba(248, 243, 235, 0.96) 100%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: min(var(--max), calc(100% - 40px));
-      margin: 0 auto;
-      padding: 132px 0 92px;
-    }
-
-    .hero h1 {
-      max-width: 780px;
-      margin: 0;
-      font-size: clamp(48px, 8vw, 112px);
-      line-height: 0.92;
-      letter-spacing: 0;
-      text-transform: uppercase;
-      text-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
-    }
-
-    main {
-      position: relative;
-      z-index: 3;
-    }
-
-    .section {
-      width: min(var(--max), calc(100% - 40px));
-      margin: 0 auto;
-      padding: 96px 0;
-    }
-
-    #goals {
-      padding-top: 44px;
-      padding-bottom: 24px;
-      scroll-margin-top: 72px;
-    }
-
-    .section-header {
-      display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(280px, 0.55fr);
-      gap: 48px;
-      align-items: end;
-      margin-bottom: 36px;
-    }
-
-    #profile .section-header {
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-      align-items: stretch;
-      margin-bottom: 28px;
-    }
-
-    .section-kicker {
-      margin: 0 0 12px;
-      color: var(--wine);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .section h2 {
-      margin: 0;
-      font-size: clamp(34px, 5vw, 64px);
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .section-lede {
-      max-width: 1160px;
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 16px;
-    }
-
-    #profile {
-      padding-top: 88px;
-    }
-
-    .profile-band {
-      display: grid;
-      grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
-      gap: 64px;
-      align-items: start;
-      padding-top: 12px;
-    }
-
-    .poster-frame {
-      position: relative;
-      width: 100%;
-      margin-top: -24px;
-      aspect-ratio: 2 / 3;
-      overflow: hidden;
-      border: 1px solid rgba(17, 22, 17, 0.12);
-      box-shadow: 0 30px 90px rgba(27, 23, 19, 0.16);
-      background: var(--paper-bright);
-    }
-
-    .poster-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .profile-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      border-top: 1px solid rgba(17, 22, 17, 0.16);
-      border-bottom: 1px solid rgba(17, 22, 17, 0.16);
-      padding: 36px 0 34px;
-    }
-
-    .intro-list {
-      display: grid;
-      gap: 8px;
-      max-width: none;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      color: var(--ink-soft);
-      font-size: clamp(12px, 1.05vw, 15px);
-      font-weight: 800;
-      line-height: 1.55;
-    }
-
-    .profile-facts {
-      display: grid;
-      gap: 0;
-      margin: 28px 0 0;
-      border-top: 1px solid rgba(17, 22, 17, 0.14);
-      border-bottom: 1px solid rgba(17, 22, 17, 0.14);
-    }
-
-    .fact-row {
-      display: grid;
-      grid-template-columns: 128px minmax(0, 1fr);
-      gap: 22px;
-      padding: 18px 0;
-      border-bottom: 1px solid rgba(17, 22, 17, 0.12);
-    }
-
-    .fact-row:last-child {
-      border-bottom: 0;
-    }
-
-    .fact-row dt,
-    .fact-row dd {
-      margin: 0;
-    }
-
-    .fact-row dt {
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .fact-row dd {
-      color: var(--ink);
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.45;
-    }
-
-    .research-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .research-list span {
-      display: inline-flex;
-      align-items: center;
-      min-height: 30px;
-      padding: 4px 10px;
-      border: 1px solid rgba(185, 120, 60, 0.28);
-      background: rgba(255, 250, 242, 0.72);
-      color: var(--wine-deep);
-      font-size: 14px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .project-list {
-      display: grid;
-      gap: 10px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: project;
-      font-size: 15px;
-      line-height: 1.45;
-    }
-
-    .project-list li {
-      counter-increment: project;
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr) auto;
-      gap: 8px;
-      align-items: baseline;
-    }
-
-    .project-list li::before {
-      content: counter(project) ".";
-      color: var(--wine-deep);
-      font-weight: 900;
-      text-align: right;
-    }
-
-    .project-title {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .project-date {
-      color: var(--gold);
-      font-size: 0.88em;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .goal-wrap {
-      position: relative;
-      padding: 26px 0 0;
-    }
-
-    .goal-wrap::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 20px;
-      width: 1px;
-      background: linear-gradient(180deg, transparent, rgba(125, 30, 40, 0.42), transparent);
-    }
-
-    .goal-item {
-      position: relative;
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 28px 38px;
-      min-height: calc(100vh - 216px);
-      padding: 0 0 var(--goal-stage-gap) 54px;
-      align-content: start;
-    }
-
-    .goal-item + .goal-item {
-      padding-top: var(--goal-stage-gap);
-    }
-
-    .goal-item::before {
-      content: "";
-      position: absolute;
-      top: 22px;
-      left: 13px;
-      width: 15px;
-      height: 15px;
-      border: 3px solid var(--paper-bright);
-      border-radius: 50%;
-      background: var(--wine);
-      box-shadow: 0 0 0 1px rgba(125, 30, 40, 0.32);
-    }
-
-    .goal-item + .goal-item::before {
-      top: calc(var(--goal-stage-gap) + 22px);
-    }
-
-    .year {
-      padding-right: 0;
-      color: var(--wine-deep);
-      font-size: clamp(42px, 6vw, 72px);
-      font-weight: 900;
-      line-height: 0.9;
-      text-align: left;
-    }
-
-    .goal-panel {
-      grid-column: 1 / -1;
-      min-height: 0;
-      padding: 32px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 250, 242, 0.76));
-      box-shadow: 0 18px 54px rgba(26, 24, 20, 0.07);
-    }
-
-    .goal-panel h3 {
-      margin: 0;
-      font-size: 26px;
-      line-height: 1.2;
-    }
-
-    .goal-slots {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .goal-slot {
-      display: grid;
-      grid-template-columns: 80px minmax(0, 1fr) auto;
-      gap: 18px;
-      align-items: center;
-      min-height: 0;
-      padding: 20px 22px;
-      border: 1px solid rgba(17, 22, 17, 0.1);
-      border-radius: 8px;
-      background: rgba(245, 239, 230, 0.6);
-    }
-
-    .goal-slot > span:first-child {
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
-
-    .goal-slot strong {
-      display: block;
-      color: rgba(17, 22, 17, 0.52);
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .goal-month {
-      justify-self: end;
-      color: var(--wine);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-    }
-
-    .future-note {
-      margin: 18px 0 0 318px;
-      color: var(--wine-deep);
-      font-size: clamp(24px, 3vw, 38px);
-      font-weight: 900;
-      letter-spacing: 0;
-    }
-
-    @media (max-width: 920px) {
-      :root {
-        --goal-stage-gap: 26px;
-      }
-
-      .nav {
-        min-height: 64px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        min-height: 100vh;
-        background-position: 58% center;
-      }
-
-      .hero-inner {
-        padding: 112px 0 64px;
-      }
-
-      .section {
-        padding: 72px 0;
-      }
-
-      #goals {
-        min-height: 100vh;
-        padding-top: 34px;
-        padding-bottom: 22px;
-        scroll-margin-top: 64px;
-      }
-
-      .section-header,
-      .profile-band {
-        grid-template-columns: 1fr;
-      }
-
-      #profile {
-        padding-top: 72px;
-      }
-
-      #profile .section-header {
-        gap: 24px;
-        margin-bottom: 24px;
-      }
-
-      .profile-band {
-        gap: 32px;
-        padding-top: 0;
-      }
-
-      .poster-frame {
-        width: min(100%, 460px);
-        margin: 0 auto;
-      }
-
-      .profile-copy {
-        padding: 34px 0 28px;
-      }
-
-      .project-list li {
-        grid-template-columns: 28px minmax(0, 1fr);
-      }
-
-      .project-date {
-        grid-column: 2;
-      }
-
-      .goal-slot {
-        grid-template-columns: 76px minmax(0, 1fr);
-      }
-
-      .goal-month {
-        grid-column: 2;
-        justify-self: start;
-      }
-
-      .goal-wrap::before {
-        left: 11px;
-      }
-
-      .goal-item {
-        grid-template-columns: 1fr;
-        gap: var(--goal-stage-gap);
-        min-height: calc(100vh - 236px);
-        padding-left: 34px;
-        padding-bottom: var(--goal-stage-gap);
-        align-content: start;
-      }
-
-      .goal-item::before {
-        left: 4px;
-        top: 10px;
-      }
-
-      .goal-item + .goal-item::before {
-        top: calc(var(--goal-stage-gap) + 10px);
-      }
-
-      .year {
-        padding-right: 0;
-        text-align: left;
-      }
-
-      .future-note {
-        margin-left: 34px;
-      }
-
-    }
-
-    @media (max-width: 560px) {
-      :root {
-        --goal-stage-gap: 22px;
-      }
-
-      .nav,
-      .hero-inner,
-      .section {
-        width: min(100% - 28px, var(--max));
-      }
-
-      .brand {
-        font-size: 13px;
-        letter-spacing: 0.08em;
-      }
-
-      .hero {
-        background-image:
-          linear-gradient(180deg, rgba(15, 17, 15, 0.91) 0%, rgba(15, 17, 15, 0.68) 48%, rgba(15, 17, 15, 0.24) 100%),
-          url("assets/hero-chronicle.png");
-        background-position: 62% top;
-      }
-
-      .poster-frame,
-      .poster-frame img {
-        min-height: 0;
-      }
-
-      .goal-panel {
-        padding: 22px;
-      }
-
-      .goal-item {
-        min-height: auto;
-      }
-
-      .goal-panel h3 {
-        font-size: 22px;
-      }
-
-      .goal-slots {
-        gap: 10px;
-        margin-top: 20px;
-      }
-
-      .goal-slot {
-        padding: 14px 16px;
-      }
-
-      .goal-slot strong {
-        font-size: 14px;
-      }
-
-      .future-note {
-        margin-left: 0;
-      }
-
-      .fact-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      .project-list {
-        font-size: 14px;
-      }
-    }
-  </style>
+  <meta name="description" content="朱冠霖的个人主页">
+  <title>ZHUKEAHYEW | 首页</title>
+  <link rel="preload" as="image" href="assets/characters/badminton-v2.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/characters/study-v2.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="transition.css">
 </head>
-<body>
-  <header class="site-header">
-    <nav class="nav" aria-label="主导航">
-      <a class="brand" href="#top" aria-label="回到首页">
-        <span class="brand-mark">Z</span>
-        <span>ZHUKEAHYEW</span>
-      </a>
-      <div class="nav-links">
-        <a href="#profile">简介</a>
-        <a href="#goals">目标</a>
-      </div>
-    </nav>
-  </header>
+<body class="home-page">
+  <main class="home-hero app-view" data-app-view="home" style="--slide-color: #7d1e28;">
+    <div class="home-grain" aria-hidden="true"></div>
+    <p class="home-ghost" aria-hidden="true">ZHUKEAHYEW</p>
 
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <h1>ZHUKEAHYEW</h1>
+    <section class="home-carousel" aria-label="个人主页章节轮播" aria-live="polite">
+      <figure class="hero-art is-center" data-slide="0">
+        <img src="assets/characters/badminton-v2.png" alt="羽毛球运动员三维人物形象" decoding="async" fetchpriority="high">
+      </figure>
+      <figure class="hero-art is-right" data-slide="1">
+        <img src="assets/characters/study-v2.png" alt="使用电脑学习的三维人物形象" decoding="async">
+      </figure>
+    </section>
+
+    <div class="home-copy">
+      <div class="home-counter"><span id="slide-current">01</span><span>/ <span id="slide-total">02</span></span></div>
+      <p class="home-kicker" id="slide-kicker">Sport Training</p>
+      <h1 id="slide-title">羽球 · 赛场</h1>
+      <p class="home-subtitle" id="slide-description">竞技训练，是理解行动与反馈的起点</p>
+      <div class="carousel-controls" aria-label="轮播控制">
+        <button class="carousel-button liquid-glass" id="slide-prev" type="button" aria-label="上一页">
+          <span aria-hidden="true">←</span>
+        </button>
+        <button class="carousel-button liquid-glass" id="slide-next" type="button" aria-label="下一页">
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </div>
-  </section>
 
-  <main>
-    <section class="section" id="profile">
-      <div class="section-header">
-        <div>
-          <p class="section-kicker">个人简介</p>
-          <h2>朱冠霖</h2>
-        </div>
-      </div>
-
-      <div class="profile-band">
-        <figure class="poster-frame">
-          <img src="assets/personal-poster.png" alt="个人主题海报">
-        </figure>
-        <div class="profile-copy">
-          <ul class="intro-list">
-            <li>上海交通大学2024级体育系运动训练专业/计算机科学与技术辅修</li>
-            <li>首届华五 "AI+X" 微专业成员 第十期荣昶储才计划成员</li>
-            <li>学生创新中心具身智能科创空间"面对复杂环境的人形机器人多技能感知控制与行为生成研究" 项目组成员</li>
-            <li>上海交通大学第三批‘伯乐计划’成员</li>
-            <li>大学生创新创业训练计划"智能多模态助手机器人"项目 第一主持人</li>
-          </ul>
-          <dl class="profile-facts">
-            <div class="fact-row">
-              <dt>研究方向</dt>
-              <dd class="research-list">
-                <span>具身智能</span>
-                <span>强化学习</span>
-                <span>深度学习</span>
-                <span>AI for sports</span>
-              </dd>
-            </div>
-            <div class="fact-row">
-              <dt>在研项目</dt>
-              <dd>
-                <ol class="project-list">
-                  <li><span class="project-title">"智能出行助手"校级PRP项目</span><span class="project-date">2025.9 - 2026.3</span></li>
-                  <li><span class="project-title">"智能多模态助手机器人"大学生创新创业训练计划</span><span class="project-date">2025.10 - 2026.9</span></li>
-                  <li><span class="project-title">上海交通大学学生创新中心具身智能实验室"面对复杂环境的人形机器人多技能感知控制与行为生成研究"</span><span class="project-date">2026.3 -</span></li>
-                  <li><span class="project-title">"Knowledge Graph-Based Exercise Prescription Agent"</span><span class="project-date">2026.6 -</span></li>
-                  <li><span class="project-title">基于强化学习的羽毛球标准击球动作建模与应用</span><span class="project-date">2026.6 -</span></li>
-                  <li><span class="project-title">深度学习驱动的羽毛球分析系统</span><span class="project-date">2024.10 -</span></li>
-                </ol>
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="goals">
-      <div class="section-header">
-        <div>
-          <p class="section-kicker">未来目标</p>
-          <h2>按年份推进目标</h2>
-        </div>
-        <p class="section-lede">2026 2027 两年冲刺计划</p>
-      </div>
-
-      <div class="goal-wrap">
-        <article class="goal-item">
-          <div class="year">2026</div>
-          <div class="goal-panel">
-            <h3>微小积累，长期主义</h3>
-            <div class="goal-slots">
-              <div class="goal-slot">
-                <span>目标 01</span>
-                <strong>入选上海交通大学第三批“伯乐计划”</strong>
-                <span class="goal-month">7月</span>
-              </div>
-              <div class="goal-slot">
-                <span>目标 02</span>
-                <strong>通过教师资格证笔试与面试</strong>
-                <span class="goal-month">9月</span>
-              </div>
-              <div class="goal-slot">
-                <span>目标 03</span>
-                <strong>参与中国国际进口博览会志愿服务</strong>
-                <span class="goal-month">10月</span>
-              </div>
-              <div class="goal-slot">
-                <span>目标 04</span>
-                <strong>推进具身智能实验室人形机器人多技能感知控制项目，冲刺顶刊论文发表</strong>
-                <span class="goal-month">12月</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="goal-item">
-          <div class="year">2027</div>
-          <div class="goal-panel">
-            <h3>微光汇聚，终成星河</h3>
-            <div class="goal-slots">
-              <div class="goal-slot">
-                <span>目标 01</span>
-                <strong>完成“伯乐计划”科研项目论文发表</strong>
-              </div>
-              <div class="goal-slot">
-                <span>目标 02</span>
-                <strong>参加美国大学生数学建模大赛</strong>
-                <span class="goal-month">1月</span>
-              </div>
-              <div class="goal-slot">
-                <span>目标 03</span>
-                <strong>获得计算机学院或人工智能学院直博夏令营优秀营员</strong>
-                <span class="goal-month">6月 - 7月</span>
-              </div>
-              <div class="goal-slot">
-                <span>目标 04</span>
-                <strong>获得支教保研资格</strong>
-                <span class="goal-month">9月</span>
-              </div>
-              <div class="goal-slot">
-                <span>目标 05</span> 
-                <strong>组建团队，开始“元素大陆”项目开发</strong>
-                <span class="goal-month">10月</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <p class="future-note">未来，拭目以待</p>
-      </div>
-    </section>
+    <button class="home-entry liquid-glass" id="slide-link" type="button" data-route="badminton">
+      <span id="slide-link-text">认识我</span>
+      <span aria-hidden="true">→</span>
+    </button>
   </main>
 
+  <section class="app-view badminton-view" data-app-view="badminton" hidden>
+    <button class="solo-home-back liquid-glass" type="button" data-home-return><span aria-hidden="true">←</span><span>返回首页</span></button>
+    <main class="badminton-stage">
+      <p class="badminton-ghost" aria-hidden="true">BADMINTON</p>
+      <div class="court-line" aria-hidden="true"></div>
+      <section class="badminton-intro">
+        <p class="stage-index">SPORT / 01</p>
+        <p class="eyebrow">Athlete Profile</p>
+        <h1>羽球<br>赛场</h1>
+        <p>从高中赛场到全国大学生赛场，以训练兑现每一次关键分。</p>
+      </section>
+      <figure class="badminton-athlete">
+        <img src="assets/characters/badminton-v2.png" alt="正在完成击球动作的羽毛球运动员三维人物形象" decoding="async">
+      </figure>
+      <aside class="badminton-research badminton-honors liquid-glass" aria-label="羽毛球赛事荣誉">
+        <p class="panel-label">Competition Record</p>
+        <h2>赛场荣誉</h2>
+        <ol class="honor-board">
+          <li><time>高中阶段</time><div><p><strong>四川省中学生羽毛球赛</strong><span>男子单打冠军 · 团体冠军</span></p></div></li>
+          <li><time>2024</time><div><p><strong>全国高中生羽毛球锦标赛</strong><span>男子单打冠军</span></p><p><strong>上海市运动会</strong><span>团体亚军 · 男子单打季军</span></p></div></li>
+          <li><time>2025</time><div><p><strong>上海市大学生羽毛球锦标赛</strong><span>团体冠军</span></p><p><strong>全国大学生羽毛球锦标赛南区赛</strong><span>团体亚军</span></p><p><strong>全国大学生羽毛球锦标赛总决赛</strong><span>团体季军</span></p></div></li>
+        </ol>
+      </aside>
+      <section class="badminton-stats" aria-label="赛事与身份数据">
+        <article><span>01</span><strong>国家一级羽毛球运动员</strong><p>竞技身份认证</p></article>
+        <article><span>02</span><strong>全国高中生锦标赛</strong><p>2024 男子单打冠军</p></article>
+        <article><span>03</span><strong>上海交通大学主力队员</strong><p>校羽毛球队</p></article>
+      </section>
+    </main>
+  </section>
+
+  <section class="app-view learning-view-shell" data-app-view="learning" hidden>
+    <button class="solo-home-back liquid-glass" type="button" data-home-return><span aria-hidden="true">←</span><span>返回首页</span></button>
+    <main class="learning-stage">
+      <p class="learning-ghost" aria-hidden="true">THINKING</p>
+      <div class="learning-grid-lines" aria-hidden="true"></div>
+      <section class="learning-intro">
+        <p class="stage-index">STUDY / 02</p>
+        <p class="eyebrow">Knowledge in Motion</p>
+        <h1>学习<br>思考</h1>
+        <p>从运动训练的现场出发，用计算机科学把问题、数据与创造连接起来。</p>
+      </section>
+      <figure class="learning-athlete">
+        <img src="assets/characters/study-v2.png" alt="正在使用电脑学习的三维人物形象" decoding="async">
+      </figure>
+      <aside class="learning-showcase liquid-glass" aria-label="学习经历、在研项目与未来目标">
+        <nav class="section-nav learning-tabs" aria-label="学习页导航">
+          <button class="is-active" type="button" data-section-link="education">教育经历</button>
+          <button type="button" data-section-link="projects">在研项目</button>
+          <button type="button" data-section-link="goals">未来目标</button>
+        </nav>
+        <section class="learning-switcher" aria-label="教育经历、在研项目与未来目标">
+        <article class="learning-view is-active" id="education" data-section-panel="education">
+          <header class="view-heading"><div><span>01</span><p>Education</p></div><h2>教育经历</h2></header>
+          <div class="education-bento">
+            <section class="edu-card edu-primary liquid-glass"><p>2024 — 至今</p><h3>上海交通大学</h3><strong>体育系运动训练专业</strong><span>计算机科学与技术辅修</span></section>
+            <section class="edu-card liquid-glass"><small>跨学科学习</small><h3>AI+X</h3><p>首届华五微专业成员</p></section>
+            <section class="edu-card liquid-glass"><small>人才计划</small><h3>荣昶储才</h3><p>第十期计划成员</p></section>
+            <section class="edu-card liquid-glass"><small>科研培养</small><h3>伯乐计划</h3><p>上海交通大学第三批成员</p></section>
+            <section class="edu-card edu-award liquid-glass"><small>Academic Award</small><h3>2025 B 等优秀奖学金</h3><p>具身智能 · 强化学习 · 深度学习 · AI for sports</p></section>
+          </div>
+        </article>
+        <article class="learning-view" id="projects" data-section-panel="projects" hidden>
+          <header class="view-heading"><div><span>02</span><p>Research Practice</p></div><h2>在研项目</h2></header>
+          <div class="project-catalog">
+            <nav class="project-selector" aria-label="项目目录">
+              <button class="is-active" type="button" data-project-link="travel"><span>01</span><strong>智能出行助手</strong><small>PRP 项目</small></button>
+              <button type="button" data-project-link="robot"><span>02</span><strong>多模态机器人</strong><small>大创项目</small></button>
+              <button type="button" data-project-link="embodied"><span>03</span><strong>具身智能</strong><small>人形机器人</small></button>
+              <button type="button" data-project-link="graph"><span>04</span><strong>知识图谱</strong><small>Exercise Agent</small></button>
+              <button type="button" data-project-link="stroke"><span>05</span><strong>击球动作建模</strong><small>强化学习</small></button>
+              <button type="button" data-project-link="analysis"><span>06</span><strong>羽毛球分析</strong><small>深度学习</small></button>
+            </nav>
+            <div class="project-detail liquid-glass">
+              <section class="project-detail-panel is-active" data-project-panel="travel"><span>PROJECT 01 / 06</span><h3>“智能出行助手”校级 PRP 项目</h3><p>围绕智能出行场景进行系统设计与协同开发，担任项目组组长。</p><footer><strong>项目组组长</strong><time>2025.9 — 2026.3</time></footer></section>
+              <section class="project-detail-panel" data-project-panel="robot" hidden><span>PROJECT 02 / 06</span><h3>“智能多模态助手机器人”大学生创新创业训练计划</h3><p>推进多模态交互、任务理解与机器人助手系统设计。</p><footer><strong>第一主持人</strong><time>2025.10 — 2026.9</time></footer></section>
+              <section class="project-detail-panel" data-project-panel="embodied" hidden><span>PROJECT 03 / 06</span><h3>面对复杂环境的人形机器人多技能感知控制与行为生成研究</h3><p>负责教师策略与学生策略框架搭建，探索复杂环境中的技能迁移。</p><footer><strong>策略框架</strong><time>2026.3 — 至今</time></footer></section>
+              <section class="project-detail-panel" data-project-panel="graph" hidden><span>PROJECT 04 / 06</span><h3>Knowledge Graph-Based Exercise Prescription Agent</h3><p>基于知识图谱构建运动处方智能体，连接训练知识、个体状态与建议生成。</p><footer><strong>研究成员</strong><time>2026.6 — 至今</time></footer></section>
+              <section class="project-detail-panel" data-project-panel="stroke" hidden><span>PROJECT 05 / 06</span><h3>基于强化学习的羽毛球标准击球动作建模与应用</h3><p>将标准击球动作转化为可学习、可评估的动作模型，探索强化学习在运动训练中的应用。</p><footer><strong>AI for sports</strong><time>2026.6 — 至今</time></footer></section>
+              <section class="project-detail-panel" data-project-panel="analysis" hidden><span>PROJECT 06 / 06</span><h3>深度学习驱动的羽毛球分析系统</h3><p>围绕羽毛球视频与训练数据构建分析能力，为动作理解和训练反馈提供技术支持。</p><footer><strong>AI for sports</strong><time>2024.10 — 至今</time></footer></section>
+            </div>
+          </div>
+        </article>
+        <article class="learning-view" id="goals" data-section-panel="goals" hidden>
+          <header class="view-heading"><div><span>03</span><p>Future Process</p></div><h2>未来目标</h2></header>
+          <div class="future-process">
+            <section class="future-stage is-current liquid-glass"><header><span>NOW</span><strong>2026</strong><p>夯实科研与实践基础</p></header><ol><li><time>07</time>推进伯乐计划阶段任务</li><li><time>09</time>通过教师资格证考试</li><li><time>10</time>参与进博会志愿服务</li><li><time>12</time>具身智能项目冲刺顶刊论文</li></ol></section>
+            <section class="future-stage liquid-glass"><header><span>NEXT</span><strong>2027</strong><p>推动成果发表与升学突破</p></header><ol><li><time>01</time>伯乐计划论文与美国大学生数学建模竞赛</li><li><time>06</time>争取直博夏令营优秀营员</li><li><time>09</time>获得支教保研资格</li><li><time>10</time>组建“元素大陆”开发团队</li></ol></section>
+          </div>
+        </article>
+        </section>
+      </aside>
+    </main>
+  </section>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
